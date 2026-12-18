@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furnish Me Vintage | Website redesign concept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A1A;--gold:#EBBB1E;--gold-d:#C99A06;--blue:#2EA3F2;--red:#D42103;--cream:#FBF6EA;--sand:#F3EBD8;--text:#444;--line:#E7E1D3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--text);font-size:16px;line-height:1.7;background:#fff}
+h1,h2,h3,h4{font-family:Arvo,Georgia,serif;color:var(--ink);margin:0;line-height:1.15;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 12px 'Open Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;font:700 15px 'Open Sans',sans-serif;text-decoration:none;border-radius:3px;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--ink)}.btn-gold:hover{background:#F5C935}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.wm{font-family:Arvo,Georgia,serif;font-weight:400;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.wm b{font-weight:400;color:var(--gold)}
+
+.concept-bar{background:#FFF7E8;color:#6B4A12;text-align:center;font:600 13px/1.4 'Open Sans',sans-serif;padding:7px 16px;border-bottom:1px solid #F0DFC0}
+.topbar{background:var(--ink);color:#EDEDED;font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;min-height:42px;padding-top:5px;padding-bottom:5px}
+.topbar a{color:#fff;text-decoration:none}
+.topbar .call b{color:var(--gold)}
+.topbar .right{display:flex;gap:22px}
+.topbar .hours{color:#BDBDBD}
+
+.site-header{background:#fff;position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:28px;min-height:86px;position:relative}
+.brand{display:flex;flex-direction:column;text-decoration:none;flex:none}
+.brand .wm{font-size:34px;line-height:1}
+.brand small{font:700 13px 'Open Sans',sans-serif;color:var(--red);margin-top:4px;padding-left:2px}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;height:46px;border:1px solid #DDD;border-radius:3px;padding:0 14px 0 42px;font:15px 'Open Sans',sans-serif;background:#fff}
+.search svg{position:absolute;left:14px;top:13px;color:#888}
+.cart{position:relative;display:grid;place-items:center;width:46px;height:46px;color:var(--ink);text-decoration:none}
+.cart span{position:absolute;top:2px;right:0;background:var(--gold);color:var(--ink);font:700 11px 'Open Sans',sans-serif;width:19px;height:19px;border-radius:50%;display:grid;place-items:center}
+.navbar{border-top:1px solid var(--line)}
+.main-nav{display:flex;align-items:center;justify-content:space-between;gap:2px;position:relative}
+.item{position:static}
+.top{display:flex;align-items:center;gap:6px;padding:14px 12px;font:700 14px 'Open Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.top:hover{color:var(--gold-d)}
+.top.sale{color:var(--red)}
+.sub{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:3px solid var(--gold);box-shadow:0 22px 40px rgba(0,0,0,.12);padding:26px 28px;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 26px;z-index:5}
+.item:hover .sub,.item:focus-within .sub{display:grid}
+.sub a{display:block;padding:7px 0;text-decoration:none;color:var(--text);font-size:15px;border-bottom:1px solid #F1EEE6}
+.sub a:hover{color:var(--ink);padding-left:4px}
+.sub .all{font-weight:700;color:var(--ink)}
+.menu-btn{display:none;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:3px;padding:0 14px;min-height:44px;font:700 14px 'Open Sans',sans-serif;cursor:pointer;margin-left:auto}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:inline}
+.mob-only{display:none}
+
+.hero{background:var(--cream);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:70px;padding-bottom:80px}
+.hero h1{font-size:clamp(40px,4.8vw,64px);margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--gold-d)}
+.hero p.lead{font-size:19px;max-width:540px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .note{margin-top:22px;font-size:14px;color:#6B6455}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.collage img:first-child{grid-row:span 2}
+.collage .tag{position:relative}
+
+.perks{border-bottom:1px solid var(--line)}
+.perks .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px;padding-bottom:26px}
+.perk{display:flex;gap:14px;align-items:flex-start}
+.perk svg{flex:none;color:var(--gold-d);margin-top:3px}
+.perk b{display:block;font:700 16px Arvo,serif;color:var(--ink)}
+.perk span{font-size:14px}
+
+section.pad{padding:90px 0}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:36px}
+.head h2{font-size:clamp(32px,3.6vw,46px);margin-top:8px}
+.head a{font-weight:700;color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.prod{text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.prod .ph{position:relative;background:#F6F4EF;aspect-ratio:1;overflow:hidden;border-radius:3px}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod:hover .ph img{transform:scale(1.04)}
+.prod .new{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font:700 11px 'Open Sans',sans-serif;letter-spacing:.14em;padding:5px 9px;border-radius:2px}
+.prod h3{font:600 15px/1.45 'Open Sans',sans-serif;color:var(--ink);margin:14px 0 6px}
+.prod .price{font:700 18px Arvo,serif;color:var(--ink)}
+
+.rooms{background:var(--sand)}
+.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.room{position:relative;display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;color:#fff;text-decoration:none}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.room:hover img{transform:scale(1.05)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+.room div{position:absolute;left:22px;bottom:18px;right:22px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end}
+.room h3{color:#fff;font-size:26px}
+.room span{font:700 13px 'Open Sans',sans-serif;background:var(--gold);color:var(--ink);padding:6px 12px;border-radius:2px}
+.styles{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;align-items:center}
+.styles b{font:700 15px Arvo,serif;color:var(--ink);margin-right:6px}
+.styles a{padding:9px 16px;border:1.5px solid var(--ink);border-radius:40px;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);background:#fff}
+.styles a:hover{background:var(--ink);color:#fff}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 18px}
+.split p+p{margin-top:14px}
+.split .ph img{width:100%;border-radius:4px;aspect-ratio:4/3;object-fit:cover}
+.split.rev .ph{order:2}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin-top:22px;font:400 19px/1.5 Arvo,serif;color:var(--ink)}
+
+.stats{background:var(--ink);color:#DADADA}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;padding-top:56px;padding-bottom:56px}
+.stats h3{color:var(--gold);font-size:22px;margin-bottom:6px}
+.stats a{color:#fff}
+
+.sell{background:var(--cream)}
+.sell ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.sell li{display:flex;gap:12px}
+.sell li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;background:var(--gold);transform:rotate(45deg)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+
+.visit .card{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.visit .info{padding:44px}
+.visit h2{font-size:clamp(30px,3.2vw,42px);margin:10px 0 22px}
+.visit dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:12px 18px}
+.visit dt{font:700 13px 'Open Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding-top:2px}
+.visit dd{margin:0}
+.visit dd a{color:var(--ink);font-weight:700}
+.visit .near{background:var(--ink);color:#DADADA;padding:44px;display:flex;flex-direction:column;justify-content:center}
+.visit .near h3{color:#fff;font-size:24px;margin-bottom:16px}
+.visit .near ul{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.visit .near li{border-bottom:1px solid #333;padding-bottom:8px;color:#fff;font-weight:600}
+.visit .near li span{display:block;font-weight:400;font-size:13px;color:#9A9A9A}
+
+.seen{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seen .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 38px;padding-top:30px;padding-bottom:30px}
+.seen b{font:700 12px 'Open Sans',sans-serif;letter-spacing:.22em;color:#8A8270}
+.seen span{font:700 18px Arvo,serif;color:#9C9481}
+
+footer{background:#111;color:#B9B9B9;padding:70px 0 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h3{color:#fff;font:700 13px 'Open Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer .wm{color:#fff;font-size:30px}
+footer .legal{border-top:1px solid #2A2A2A;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#8A8A8A}
+
+@media (max-width:1100px){
+ .navbar{border-top:0}
+ .navbar .wrap{padding:0}
+ .main-nav{display:none;position:absolute;left:0;right:0;top:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 28px 26px;box-shadow:0 18px 30px rgba(0,0,0,.15);max-height:calc(100vh - 140px);overflow:auto}
+ .navbar{position:relative}
+ .main-nav.open{display:flex}
+ .top{width:100%;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line)}
+ .sub{position:static;box-shadow:none;border-top:0;padding:4px 0 12px 10px;display:none;grid-template-columns:1fr 1fr}
+ .item:hover .sub{display:none}
+ .item.open .sub,.item:focus-within .sub{display:grid}
+ .item.open .top svg{transform:rotate(180deg)}
+ .mob-only{display:block}
+ .menu-btn{display:inline-flex}
+ .search{display:none}
+ .cart{margin-left:0}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .perks .wrap,.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ .hero .wrap,.split,.visit .card{grid-template-columns:1fr}
+ .split.rev .ph{order:0}
+ .room-grid{grid-template-columns:1fr 1fr}
+ .products,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .cols{grid-template-columns:1fr 1fr}
+ section.pad{padding:70px 0}
+ .collage{grid-template-rows:180px 180px}
+}
+@media (max-width:600px){
+ .wrap{padding:0 18px}
+ .main-nav{padding:6px 18px 24px}
+ .brand .wm{font-size:25px}
+ .brand small{font-size:11px}
+ .hdr{min-height:72px;gap:10px}
+ .menu-btn span{display:none}
+ .menu-btn{padding:0 11px}
+ .topbar .wrap{justify-content:center;font-size:13px}
+ .topbar .right,.topbar .hours{display:none}
+ .hero .wrap{padding-top:44px;padding-bottom:56px;gap:36px}
+ .collage{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px}
+ .perks .wrap,.stats .wrap,.room-grid,footer .cols{grid-template-columns:1fr}
+ .products{gap:24px 14px}
+ .prod h3{font-size:13.5px}
+ .prod .price{font-size:16px}
+ .visit .info,.visit .near{padding:28px 22px}
+ .visit dl{grid-template-columns:1fr;gap:2px 0}
+ .visit dd{margin-bottom:12px}
+ .cb-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Website redesign concept by Mayowa Adejayan<span class="cb-long">, not the official site</span>. Visit <a href="https://furnishmevintage.com/">furnishmevintage.com</a></div>
+
+<div class="topbar"><div class="wrap">
+<a class="call" href="tel:+14236770657">Questions? Call or text <b>(423) 677-0657</b></a>
+<span class="hours">Store open Thu-Sun, 12-5pm · 4639 Shallowford Rd, Chattanooga</span>
+<span class="right"><a href="https://furnishmevintage.com/my-account/">Login / Sign Up</a><a href="https://furnishmevintage.com/my-account/">My Account</a></span>
+</div></div>
+
+<header class="site-header">
+<div class="wrap hdr">
+<a href="#" class="brand" aria-label="Furnish Me Vintage home"><span class="wm">Furnish Me <b>Vintage</b></span><small>We Ship Nationwide!</small></a>
+<form class="search" role="search" action="https://furnishmevintage.com/" method="get"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="s" placeholder="Search Danish teak, Witco, lamps…" aria-label="Search products"><input type="hidden" name="post_type" value="product"></form>
+<a class="cart" href="https://furnishmevintage.com/cart/" aria-label="Cart, 0 items"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>0</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+</div>
+<div class="navbar"><div class="wrap">
+<nav id="main-nav" class="main-nav" aria-label="Main">
+<div class="item"><a class="top" href="https://furnishmevintage.com/mid-century-modern-and-vintage-furniture-in-chattanooga/">All Available</a></div>
+<div class="item"><button class="top" type="button">Living Room <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a class="all" href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/">All Living Room</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/sofas/">Sofas</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/lounge-chairs/">Lounge Chairs</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/coffee-tables/">Coffee Tables</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/end-tables/">End Tables</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/credenzas/">Credenzas</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/console-tables/">Console Tables</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/leather/">Leather Furniture</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/tv-stands/">TV Stands</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/benches/">Benches</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/storage-amp-shelving/">Storage &amp; Shelving</a><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/sofa-sleeper/">Sofa Sleeper</a></div></div>
+<div class="item"><button class="top" type="button">Bedroom <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a class="all" href="https://furnishmevintage.com/vintage-contemporary-bedroom-furniture/">All Bedroom</a><a href="https://furnishmevintage.com/vintage-contemporary-bedroom-furniture/beds/">Beds</a><a href="https://furnishmevintage.com/vintage-contemporary-bedroom-furniture/dressers/">Dressers</a><a href="https://furnishmevintage.com/vintage-contemporary-bedroom-furniture/mid-century-modern-and-danish-vintage-nightstands/">Nightstands</a></div></div>
+<div class="item"><button class="top" type="button">Dining <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a class="all" href="https://furnishmevintage.com/dining/">All Dining</a><a href="https://furnishmevintage.com/dining/dining-tables/">Dining Tables</a><a href="https://furnishmevintage.com/dining/dining-chairs/">Dining Chairs</a><a href="https://furnishmevintage.com/dining/buffets/">Buffets</a><a href="https://furnishmevintage.com/dining/china-cabinets/">China Cabinets</a><a href="https://furnishmevintage.com/dining/vintage-bars-and-bar-carts/">Bars &amp; Bar Carts</a></div></div>
+<div class="item"><button class="top" type="button">Office <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a class="all" href="https://furnishmevintage.com/vintage-contemporary-office-furniture/">All Office</a><a href="https://furnishmevintage.com/vintage-contemporary-office-furniture/desks/">Desks</a><a href="https://furnishmevintage.com/vintage-contemporary-office-furniture/task-chairs/">Desk Chairs</a><a href="https://furnishmevintage.com/vintage-contemporary-office-furniture/bookcases/">Bookcases</a><a href="https://furnishmevintage.com/vintage-contemporary-office-furniture/filing-cabinets/">Filing Cabinets</a></div></div>
+<div class="item"><button class="top" type="button">Accessories <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a class="all" href="https://furnishmevintage.com/accessories/">All Accessories</a><a href="https://furnishmevintage.com/accessories/art/">Art</a><a href="https://furnishmevintage.com/accessories/rugs-lighting/">Rugs &amp; Lighting</a><a href="https://furnishmevintage.com/accessories/decorative-objects/">Decorative Objects</a><a href="https://furnishmevintage.com/accessories/mirrors/">Mirrors</a><a href="https://furnishmevintage.com/accessories/clocks/">Clocks</a><a href="https://furnishmevintage.com/accessories/vintage-fireplaces-and-mid-century-modern-preway-fireplaces-and-accessories/">Fireplace</a><a href="https://furnishmevintage.com/accessories/vintage-and-mid-century-stereo-equipment-and-record-players/">Stereos</a></div></div>
+<div class="item"><a class="top" href="https://furnishmevintage.com/vintage/danish-modern-furniture/">Danish Furniture</a></div>
+<div class="item"><button class="top" type="button">Styles <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="https://furnishmevintage.com/vintage/mid-century-modern/">Mid Century Modern</a><a href="https://furnishmevintage.com/vintage/teak-furniture/">Danish Teak Furniture</a><a href="https://furnishmevintage.com/nineteen-laties/">Nineteen-Laties</a><a href="https://furnishmevintage.com/vintage/hollywood-regency-furniture/">Hollywood Regency</a><a href="https://furnishmevintage.com/walnut-furniture/">Walnut Furniture</a><a href="https://furnishmevintage.com/vintage/rustic-furniture/">Rustic Furniture</a></div></div>
+<div class="item"><a class="top sale" href="https://furnishmevintage.com/sale/">Sale</a></div>
+<div class="item mob-only"><a class="top" href="#visit">Visit the Store</a></div>
+<div class="item mob-only"><a class="top" href="https://furnishmevintage.com/sell-to-us/">Sell to Us</a></div>
+<div class="item mob-only"><a class="top" href="https://furnishmevintage.com/my-account/">My Account</a></div>
+</nav>
+</div></div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<div>
+<p class="eyebrow">Mid-Century Modern · Danish · Post-Modern</p>
+<h1>Fine vintage furniture, <em>restored by hand.</em></h1>
+<p class="lead">For 16 years, Todd and Jackie have hunted down and restored mid-century modern, Danish and designer pieces. Visit our Chattanooga showroom, or shop online with free shipping on most orders.</p>
+<div class="actions"><a class="btn btn-gold" href="https://furnishmevintage.com/mid-century-modern-and-vintage-furniture-in-chattanooga/">Shop All Available</a><a class="btn btn-line" href="#visit">Visit the Showroom</a></div>
+<p class="note">A short drive from Knoxville, Nashville and Atlanta. Shipping across the contiguous USA.</p>
+</div>
+<div class="collage">
+<img src="images/showroom-teak.jpg" alt="Danish teak sofas and lounge chairs in the showroom">
+<img src="images/p-spaghetti-lamp.jpg" alt="Spaghetti Lucite table lamps with globe shades">
+<img src="images/p-decanters.jpg" alt="Blue Erik Höglund Kosta Boda decanters">
+</div>
+</div>
+</section>
+
+<div class="perks"><div class="wrap">
+<div class="perk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><b>Free shipping</b><span>On most orders, nationwide</span></div></div>
+<div class="perk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg><div><b>$199 door-to-door</b><span>Discounted freight on most large items</span></div></div>
+<div class="perk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><div><b>Restored in-house</b><span>Every piece checked and cared for</span></div></div>
+<div class="perk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Secure checkout</b><span>Visa, Mastercard, Amex &amp; Discover</span></div></div>
+</div></div>
+
+<section class="pad" id="new">
+<div class="wrap">
+<div class="head"><div><p class="eyebrow">Just in</p><h2>New Arrivals</h2></div><a href="https://furnishmevintage.com/mid-century-modern-and-vintage-furniture-in-chattanooga/">Shop all available →</a></div>
+<div class="products">
+<a class="prod" href="https://furnishmevintage.com/spaghetti-lucite-super-goop-globe-lamps-starburst-lights/"><div class="ph"><img src="images/p-spaghetti-lamp.jpg" alt=""><span class="new">NEW</span></div><h3>Sculptural Spaghetti Lucite Table Lamp with Super Goop Globes and Starburst Spotlights</h3><span class="price">$995.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/set-of-six-sculptural-high-back-dining-armchairs-in-stained-ash-1980s/"><div class="ph"><img src="images/p-armchairs.jpg" alt=""><span class="new">NEW</span></div><h3>Set of Six Sculptural High Back Art Deco Dining Armchairs in Stained Ash, 1980s</h3><span class="price">$2,995.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/danish-teak-round-coffee-table-1960s-scandinavian-modern-style/"><div class="ph"><img src="images/p-teak-round-table.jpg" alt=""><span class="new">NEW</span></div><h3>Danish Teak Round Coffee Table, 1960s Scandinavian Modern Style</h3><span class="price">$1,695.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/pair-of-swedish-modern-erik-hoglund-kosta-boda-decanters/"><div class="ph"><img src="images/p-decanters.jpg" alt=""><span class="new">NEW</span></div><h3>Pair of Swedish Modern Erik Höglund Kosta Boda Decanters</h3><span class="price">$175.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/witco-carved-cedar-tiki-coffee-table-vintage-1960s/"><div class="ph"><img src="images/p-witco-coffee.jpg" alt=""><span class="new">NEW</span></div><h3>Witco Carved Cedar Tiki Coffee Table Vintage</h3><span class="price">$2,295.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/vintage-1970s-henry-link-faux-bamboo-queen-bed-headboard/"><div class="ph"><img src="images/p-headboard.jpg" alt=""><span class="new">NEW</span></div><h3>Henry Link Faux Bamboo Queen Size Bed Headboard 1970s</h3><span class="price">$1,450.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/pair-raymor-italian-mid-century-modern-yellow-orange-and-green-vases/"><div class="ph"><img src="images/p-raymor-vases.jpg" alt=""><span class="new">NEW</span></div><h3>Pair Raymor Italian Mid-Century Modern Yellow Orange and Green Vases</h3><span class="price">$195.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/1970s-modernist-lucite-and-chrome-fireplace-tool-set-by-albrizzi/"><div class="ph"><img src="images/p-lucite-tools.jpg" alt=""><span class="new">NEW</span></div><h3>1970s Modernist Lucite and Chrome Fireplace Tool Set by Albrizzi</h3><span class="price">$995.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/pair-of-witco-carved-cedar-side-tables-with-leopard-pads-and-pair-of-rope-tables/"><div class="ph"><img src="images/p-witco-side-lamps.jpg" alt=""><span class="new">NEW</span></div><h3>Pair of Witco Carved Cedar Side Tables with Leopard Pads and Pair of Rope Tables</h3><span class="price">$3,495.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/john-demott-brutalist-mid-century-torch-cut-metal-clipper-ship-boat-sculpture/"><div class="ph"><img src="images/p-ship-sculpture.jpg" alt=""><span class="new">NEW</span></div><h3>John Demott Brutalist Mid-Century Torch Cut Metal Clipper Ship Boat Sculpture</h3><span class="price">$250.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/pair-of-vintage-wire-brushed-pine-and-jute-rope-table-lamps/"><div class="ph"><img src="images/p-rope-lamps.jpg" alt=""><span class="new">NEW</span></div><h3>Pair of Vintage Wire-Brushed Pine and Jute Rope Table Lamps</h3><span class="price">$1,150.00</span></a>
+<a class="prod" href="https://furnishmevintage.com/witco-1790s-tiki-wood-carved-side-tables-with-removable-faux-leopard-trays/"><div class="ph"><img src="images/p-witco-leopard.jpg" alt=""><span class="new">NEW</span></div><h3>Witco Tiki Wood Carved Side Tables with Removable Faux Leopard Trays</h3><span class="price">$2,495.00</span></a>
+</div>
+</div>
+</section>
+
+<section class="pad rooms" id="rooms">
+<div class="wrap">
+<div class="head"><div><p class="eyebrow">Shop by room</p><h2>Fine vintage for every room</h2></div></div>
+<div class="room-grid">
+<a class="room" href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/"><img src="images/showroom-leather.jpg" alt="Leather sofas and swivel chairs"><div><h3>Living Room</h3><span>Shop</span></div></a>
+<a class="room" href="https://furnishmevintage.com/dining/"><img src="images/showroom-dining.jpg" alt="Teak dining table with chairs"><div><h3>Dining</h3><span>Shop</span></div></a>
+<a class="room" href="https://furnishmevintage.com/vintage-contemporary-bedroom-furniture/"><img src="images/p-headboard.jpg" alt="Faux bamboo headboard"><div><h3>Bedroom</h3><span>Shop</span></div></a>
+<a class="room" href="https://furnishmevintage.com/vintage/danish-modern-furniture/"><img src="images/showroom-rosewood.jpg" alt="Rosewood credenza and wall unit"><div><h3>Danish Furniture</h3><span>Shop</span></div></a>
+<a class="room" href="https://furnishmevintage.com/accessories/rugs-lighting/"><img src="images/p-rope-lamps.jpg" alt="Pair of rope table lamps"><div><h3>Lighting</h3><span>Shop</span></div></a>
+<a class="room" href="https://furnishmevintage.com/accessories/"><img src="images/p-raymor-vases.jpg" alt="Italian Raymor vases"><div><h3>Accessories</h3><span>Shop</span></div></a>
+</div>
+<div class="styles"><b>Shop by style:</b><a href="https://furnishmevintage.com/vintage/mid-century-modern/">Mid Century Modern</a><a href="https://furnishmevintage.com/vintage/teak-furniture/">Danish Teak</a><a href="https://furnishmevintage.com/vintage/hollywood-regency-furniture/">Hollywood Regency</a><a href="https://furnishmevintage.com/walnut-furniture/">Walnut</a><a href="https://furnishmevintage.com/nineteen-laties/">Nineteen-Laties</a><a href="https://furnishmevintage.com/vintage/rustic-furniture/">Rustic</a><a href="https://furnishmevintage.com/sale/" style="border-color:var(--red);color:var(--red)">Sale</a></div>
+</div>
+</section>
+
+<section class="pad" id="difference">
+<div class="wrap split">
+<div class="ph"><img src="images/restoration.jpg" alt="Todd restoring a vintage brass lamp in the workshop"></div>
+<div>
+<p class="eyebrow">The FMV Difference</p>
+<h2>Every piece is cared for before it reaches you</h2>
+<p>We present fine vintage mid-century modern furniture alongside Danish, designer and Chinoiserie. Our furniture is marked by quality and timeless modern design.</p>
+<p>Todd and Jackie personally find and restore each relic, so what arrives in your home is ready to be lived with for decades more.</p>
+<div class="links"><a class="btn btn-ink" href="https://furnishmevintage.com/furniture-restoration-photos/">See Restoration Photos</a></div>
+</div>
+</div>
+</section>
+
+<section class="pad" id="about" style="padding-top:0">
+<div class="wrap split rev">
+<div class="ph"><img src="images/owners.jpg" alt="Owners Jackie Williams and Todd Wilson in their showroom"></div>
+<div>
+<p class="eyebrow">Meet the owners</p>
+<h2>16 years of fabulous vintage furniture</h2>
+<p>Husband and wife team Todd Wilson and Jackie Williams started Furnish Me Vintage in 2010. She was a web designer, he was in television. The business began in Florida and now lives in Chattanooga, Tennessee.</p>
+<p>Their pieces are in homes, hotels, colleges and businesses across the country, have appeared on <em>American Horror Story</em> and in <em>New York</em> and <em>Lucky</em> magazines, and have shipped as far as Australia.</p>
+<p class="quote">“This business was born of a love for fine design.”</p>
+<div class="links"><a class="btn btn-line" href="https://furnishmevintage.com/about-furnish-me-vintage-mid-century-modern-store/">Our Story</a></div>
+</div>
+</div>
+</section>
+
+<section class="stats" aria-label="Why shop with us">
+<div class="wrap">
+<div><h3>16 Years Strong</h3><p>Our experience and reputation speak for themselves.</p></div>
+<div><h3>Excellent Reviews</h3><p>We like smiles. Read our reviews and <a href="https://g.page/furnishmevintage/review?rc">write one</a> yourself.</p></div>
+<div><h3>Sell to Us</h3><p>We buy quality furniture from individuals.</p></div>
+<div><h3>Huge Selection</h3><p>Fine vintage furniture for every room of your home.</p></div>
+</div>
+</section>
+
+<section class="pad sell" id="sell">
+<div class="wrap split">
+<div class="ph"><img src="images/showroom-teak.jpg" alt="Danish teak living room set in the showroom"></div>
+<div>
+<p class="eyebrow">Sell your furniture</p>
+<h2>We buy quality mid-century pieces</h2>
+<p>We buy quality mid-century modern furniture, art and lighting. We seek designer, Danish, teak, rosewood and anything interesting. Tattered? It doesn’t matter, we can fix it.</p>
+<ul><li>Email us photos and the condition of your piece</li><li>Include your asking price and where the furniture is located</li><li>Add a phone number so we can reach you quickly</li></ul>
+<div class="links"><a class="btn btn-gold" href="https://furnishmevintage.com/sell-to-us/">How Selling Works</a><a class="btn btn-line" href="mailto:shopfmv@gmail.com?subject=Furniture%20to%20sell">Email Your Photos</a></div>
+</div>
+</div>
+</section>
+
+<section class="pad" id="showroom">
+<div class="wrap">
+<div class="head"><div><p class="eyebrow">Inside the showroom</p><h2>Come see it in person</h2></div><a href="https://furnishmevintage.com/vintage-furniture-store-showroom-photos/">More showroom photos →</a></div>
+<div class="gallery">
+<img src="images/showroom-teak.jpg" alt="Teak sofas on a striped rug">
+<img src="images/showroom-rosewood.jpg" alt="Rosewood credenza with art">
+<img src="images/showroom-dining.jpg" alt="Teak dining set">
+<img src="images/showroom-leather.jpg" alt="Leather sofas with a burl coffee table">
+</div>
+</div>
+</section>
+
+<section class="pad visit" id="visit" style="padding-top:0">
+<div class="wrap">
+<div class="card">
+<div class="info">
+<p class="eyebrow">Visit us</p>
+<h2>Shop our Chattanooga store</h2>
+<dl>
+<dt>Address</dt><dd>4639 Shallowford Rd.<br>Chattanooga, Tennessee 37411<br><a href="https://www.google.com/maps/search/?api=1&amp;query=4639+Shallowford+Rd+Chattanooga+TN+37411">Get directions →</a></dd>
+<dt>Hours</dt><dd>Thursday-Sunday, 12-5pm, and by appointment<br><small>Closed July 4th, December 24-25th and Thanksgiving</small></dd>
+<dt>Phone</dt><dd><a href="tel:+14236770657">423.677.0657</a> (call or text)</dd>
+<dt>Email</dt><dd><a href="mailto:shopfmv@gmail.com">shopfmv@gmail.com</a></dd>
+</dl>
+</div>
+<div class="near">
+<h3>Worth the drive</h3>
+<ul><li>Atlanta</li><li>Nashville</li><li>Knoxville</li><li>Birmingham</li></ul>
+<p>Can’t make it in? We ship to anywhere in the contiguous USA, with free shipping on most orders.</p>
+<div class="links"><a class="btn btn-gold" href="https://furnishmevintage.com/contact-us/">Book an Appointment</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="seen"><div class="wrap"><b>AS SEEN IN</b><span>Better Homes &amp; Gardens</span><span>New York Magazine</span><span>Lucky</span><span>HuffPost</span><span>Apartment Therapy</span><span>Bay Magazine</span></div></div>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><span class="wm">Furnish Me <b>Vintage</b></span><p style="margin-top:14px">Fine vintage furniture including Mid-Century Modern, Post-Modern and Danish. 4639 Shallowford Rd., Chattanooga, TN 37411.</p><p style="margin-top:12px"><a href="tel:+14236770657">423.677.0657</a> · <a href="mailto:shopfmv@gmail.com">shopfmv@gmail.com</a></p></div>
+<div><h3>Shop</h3><ul><li><a href="https://furnishmevintage.com/mid-century-modern-and-vintage-furniture-in-chattanooga/">All Available</a></li><li><a href="https://furnishmevintage.com/vintage-contemporary-living-room-furniture/">Living Room</a></li><li><a href="https://furnishmevintage.com/dining/">Dining</a></li><li><a href="https://furnishmevintage.com/vintage/danish-modern-furniture/">Danish Furniture</a></li><li><a href="https://furnishmevintage.com/sale/">Sale</a></li></ul></div>
+<div><h3>Shop With Confidence</h3><ul><li><a href="https://furnishmevintage.com/chattanooga-mid-century-modern-furniture-store/">Hours &amp; Location</a></li><li><a href="https://furnishmevintage.com/frequently-asked-questions/">FAQ</a></li><li><a href="https://furnishmevintage.com/shipping/">Shipping</a></li><li><a href="https://furnishmevintage.com/vintage-furniture-return-policy/">Returns</a></li><li><a href="https://furnishmevintage.com/terms-of-use/">Terms</a></li><li><a href="https://furnishmevintage.com/privacy-policy/">Privacy Policy</a></li></ul></div>
+<div><h3>Our Company</h3><ul><li><a href="https://furnishmevintage.com/contact-us/">Contact Us</a></li><li><a href="https://furnishmevintage.com/sell-to-us/">Sell to Us</a></li><li><a href="https://furnishmevintage.com/about-furnish-me-vintage-mid-century-modern-store/">About Us</a></li><li><a href="https://furnishmevintage.com/vintage-furniture-store-showroom-photos/">Showroom Photos</a></li><li><a href="https://furnishmevintage.com/furniture-restoration-photos/">Restoration Photos</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Furnish Me Vintage. All Rights Reserved.</span><span>Concept redesign by Mayowa Adejayan</span></div>
+</div>
+</footer>
+
+<script>
+(function(){
+var b=document.querySelector('.menu-btn'),n=document.getElementById('main-nav');
+function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');n.classList.toggle('open',o);}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+n.querySelectorAll('button.top').forEach(function(t){t.addEventListener('click',function(){var it=t.parentNode,o=!it.classList.contains('open');n.querySelectorAll('.item.open').forEach(function(x){if(x!==it)x.classList.remove('open');});it.classList.toggle('open',o);t.setAttribute('aria-expanded',o);});});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);n.querySelectorAll('.item.open').forEach(function(x){x.classList.remove('open');});}});
+})();
+</script>
+</body>
+</html>
